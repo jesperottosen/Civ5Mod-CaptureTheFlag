@@ -6,7 +6,7 @@
 
 		<Row>
 			<Type>VICTORY_CAPTURE_THE_FLAG</Type>
-			<Description>Capture the Flag!</Description>
+			<Description>Capture the Flag! [ICON_TEAM_1]</Description>
 			<VictoryStatement>You have captured an enemy flag</VictoryStatement>
 			<VictoryBackground>Victory_Scientific.dds</VictoryBackground>
 			<Civilopedia>To win - capture any enemy flag and bring it to your Capital</Civilopedia>

@@ -17,7 +17,7 @@
 
 		<Row>
 			<Type>UNITCLASS_CAPTURETHEFLAG_ANYFLAG</Type>
-			<Description>This is an Enemy flag - bring it to your capital</Description>
+			<Description>This is an Enemy flag - bring it to your capital (CLASS)</Description>
 			<DefaultUnit>UNIT_ANYFLAG</DefaultUnit>
 		</Row>		
 	</UnitClasses>

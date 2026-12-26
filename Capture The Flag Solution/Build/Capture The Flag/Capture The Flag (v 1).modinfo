@@ -29,7 +29,7 @@ TThe Victory condition is considered defeault enabled.</Description>
   <References />
   <Blocks />
   <Files>
-    <File md5="B558F89229153CE6EA09A9B79F667B0C" import="0">CTF_onCreateFirstCity.lua</File>
+    <File md5="D44273E082237D6ED268AE468E58D909" import="0">CTF_onCreateFirstCity.lua</File>
     <File md5="130E1EAE0454E72E60AF10CE08CB0240" import="0">CTF_Units.xml</File>
     <File md5="A88EB7B67E51C8E90C737766E2173F67" import="0">CTF_Victories.xml</File>
     <File md5="6AA1471170CD6256FA26358DE455C6EB" import="0">CTF_RemoveSpace.xml</File>
