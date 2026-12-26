@@ -12,9 +12,9 @@ function bool2string(bBool)
 end
 
 --------------------------------------------------------------
-function notifyPlayer(pPlayer, sPopup, sFixed, iX, iY)
-	local iNotifyType = NotificationTypes["NotificationTypes.NOTIFICATION_GENERIC"]
-	pPlayer:AddNotification(iNotifyType, sPopup, sFixed, iX, iY)
+function notifyPlayer(pPlayer, sText, iX, iY)
+	local iNotifyType = NotificationTypes.NOTIFICATION_VICTORY
+	pPlayer:AddNotification(iNotifyType, sText, sText, iX, iY)
 end
 
 --------------------------------------------------------------
@@ -37,9 +37,10 @@ function onCreateFirstCity(iPlayer, iX, iY)
 		if (bCanTrain) then	
 			-- if max not reached		
 			pPlayer:InitUnit(GameInfo.Units["UNIT_OWNFLAG"].ID, iX, iY)
+			pPlayer:InitUnit(GameInfo.Units["UNIT_ANYFLAG"].ID, iX, iY)
 
 			-- Notify --
-			notifyPlayer(pPlayer,"Flag Created", "This is your own flag - protect it", iX, iY) 
+			notifyPlayer(pPlayer, "This is your own flag - protect it", iX, iY) 
 		end
 	end
 

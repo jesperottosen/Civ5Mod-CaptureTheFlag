@@ -37,9 +37,10 @@
 			<DontShowYields>true</DontShowYields>
 			<Capture>UNITCLASS_CAPTURETHEFLAG_ANYFLAG</Capture>
 			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH</CivilianAttackPriority>
+			<Special>SPECIALUNIT_PEOPLE</Special>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<Domain>DOMAIN_LAND</Domain>
-			<DefaultUnitAI>UNITAI_SPACESHIP_PART</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_GENERAL</DefaultUnitAI>
 			<Description>Your Flag!</Description>
 			<Civilopedia>This is your own flag</Civilopedia>
 			<Strategy>Keep your flag safe</Strategy>
@@ -47,9 +48,10 @@
 			<AdvancedStartCost>-1</AdvancedStartCost>
 			<CombatLimit>0</CombatLimit>
 			<UnitArtInfo>ART_DEF_UNIT_GENERAL</UnitArtInfo>
+			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation>
 			<UnitFlagIconOffset>85</UnitFlagIconOffset>
-			<IconAtlas>BW_ATLAS_2</IconAtlas>
-			<PortraitIndex>38</PortraitIndex>
+			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
+			<PortraitIndex>48</PortraitIndex>
 			<MoveRate>GREAT_PERSON</MoveRate>
 		</Row>
 
@@ -60,10 +62,12 @@
 			<Moves>4</Moves>
 			<NoMaintenance>true</NoMaintenance>
 			<DontShowYields>true</DontShowYields>
+			<Capture>UNITCLASS_CAPTURETHEFLAG_ANYFLAG</Capture>
 			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH</CivilianAttackPriority>
+			<Special>SPECIALUNIT_PEOPLE</Special>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<Domain>DOMAIN_LAND</Domain>
-			<DefaultUnitAI>UNITAI_SPACESHIP_PART</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_GENERAL</DefaultUnitAI>
 			<Description>Captured flag</Description>
 			<Civilopedia>Bring captured flag to your capital to win</Civilopedia>
 			<Strategy>Capture it</Strategy>
@@ -71,12 +75,24 @@
 			<AdvancedStartCost>-1</AdvancedStartCost>
 			<CombatLimit>0</CombatLimit>
 			<UnitArtInfo>ART_DEF_UNIT_GENERAL</UnitArtInfo>
-			<UnitFlagIconOffset>86</UnitFlagIconOffset>
-			<IconAtlas>BW_ATLAS_2</IconAtlas>
-			<PortraitIndex>39</PortraitIndex>
+			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation>
+			<UnitFlagIconOffset>84</UnitFlagIconOffset>
+			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
+			<PortraitIndex>48</PortraitIndex>
 			<MoveRate>GREAT_PERSON</MoveRate>
 		</Row>
 		
 	</Units>
+
+	<Unit_AITypes>
+		<Row>
+			<UnitType>UNIT_OWNFLAG</UnitType>
+			<UnitAIType>UNITAI_SPACESHIP_PART</UnitAIType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ANYFLAG</UnitType>
+			<UnitAIType>UNITAI_SPACESHIP_PART</UnitAIType>
+		</Row>
+	</Unit_AITypes>
 
 </GameData>
