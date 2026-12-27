@@ -3,11 +3,6 @@
 <GameData>
 
 	<UnitClasses>
-		<Delete Type="UNITCLASS_SS_COCKPIT" />
-		<Delete Type="UNITCLASS_SS_STASIS_CHAMBER" />
-		<Delete Type="UNITCLASS_SS_ENGINE" />
-		<Delete Type="UNITCLASS_SS_BOOSTER" />
-
 		<Row>
 			<Type>UNITCLASS_CAPTURETHEFLAG_OWNFLAG</Type>
 			<Description>This is your own flag - protect it (CLASS)</Description>
@@ -23,11 +18,6 @@
 	</UnitClasses>
 
 	<Units>
-		<Delete type="UNIT_SS_STASIS_CHAMBER" />
-		<Delete type="UNIT_SS_ENGINE" />
-		<Delete type="UNIT_SS_COCKPIT" />
-		<Delete type="UNIT_SS_BOOSTER" />
-
 		<Row>
 			<Class>UNITCLASS_CAPTURETHEFLAG_OWNFLAG</Class>
 			<Type>UNIT_OWNFLAG</Type>

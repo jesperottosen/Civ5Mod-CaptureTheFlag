@@ -22,20 +22,14 @@ function onUnitMove(iPlayer,iUnit,iX,iY)
 	
 	local pUnit = pPlayer:GetUnitByID(iUnit)
 	local pClass = pUnit:GetUnitClassType()
-	print ("pClass: "..pClass)
-
-	local iAnyFlagClass = GameInfoTypes.UNITCLASS_CAPTURETHEFLAG_ANYFLAG
-	print ("iAny: "..iAnyFlagClass)
-	
+	local iAnyFlagClass = GameInfoTypes.UNITCLASS_CAPTURETHEFLAG_ANYFLAG	
 	if (pClass ~= iAnyFlagClass) then return end
-	print ("2")
 
 	if (iX == nil) then return end
 	if (iY == nil) then return end
 	local pPlot = Map.GetPlot(iX,iY)
 	if (not pPlot) then return end
 	if (not pPlot:IsCity()) then return end
-	print ("3")
 
 	-- ACT & Notify
 	local capital = pPlayer:GetCapitalCity()

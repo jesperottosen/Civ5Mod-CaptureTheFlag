@@ -2,8 +2,6 @@
 <!-- Created by yepzer on 9/5/2026 2:04:37 PM -->
 <GameData>
 	<Victories>
-		<Delete Type="VICTORY_SPACE_RACE" />
-
 		<Row>
 			<Type>VICTORY_CAPTURE_THE_FLAG</Type>
 			<Description>Capture the Flag! [ICON_TEAM_1]</Description>

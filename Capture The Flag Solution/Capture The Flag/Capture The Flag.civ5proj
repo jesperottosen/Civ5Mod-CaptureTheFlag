@@ -6,13 +6,15 @@
     <Name>Capture The Flag [ICON_TEAM_1]</Name>
     <Guid>e1d06873-8852-4801-b009-bdd06a361519</Guid>
     <ModVersion>1</ModVersion>
-    <Stability>Alpha</Stability>
+    <Stability>Stable</Stability>
     <Teaser>Capture Enemy flag units to win</Teaser>
-    <Description>Each player starts with a flag unit [ICON_TEAM_1], when the first city is created. Protect the unit to hinder others to win.
-Bring any one enemy flag unit home to win.
-[NEWLINE][NEWLINE]The Victory condition is considered default enabled despite what is on [COLOR_NEGATIVE_TEXT]Advanced Setup Screen [ENDCOLOR]. Configure your vicotry options accordingly. (until  I fix it somehow).</Description>
+    <Description>Each player starts with a flag unit [ICON_TEAM_1], when the first city is created. Protect your flag unit to hinder others to win. 
+[COLOR_POSITIVE_TEXT]Bring any enemy flag unit to your capitol to win[ENDCOLOR].
+
+[NEWLINE][NEWLINE]The Victory condition is considered default enabled despite what is on [COLOR_NEGATIVE_TEXT]Advanced Setup Screen[ENDCOLOR]. Configure your victory options accordingly.This victory type is [COLOR_NEGATIVE_TEXT]not shown[ENDCOLOR] on the Victory Progress screen.</Description>
     <Authors>yepzer</Authors>
-    <SpecialThanks>Barbarian King (aka Stephen)</SpecialThanks>
+    <SpecialThanks>
+    </SpecialThanks>
     <AffectsSavedGames>true</AffectsSavedGames>
     <MinCompatibleSaveVersion>0</MinCompatibleSaveVersion>
     <SupportsSinglePlayer>true</SupportsSinglePlayer>
@@ -42,11 +44,6 @@ Bring any one enemy flag unit home to win.
         <Set>OnModActivated</Set>
         <Type>UpdateDatabase</Type>
         <FileName>CTF_Victories.xml</FileName>
-      </Action>
-      <Action>
-        <Set>OnModActivated</Set>
-        <Type>UpdateDatabase</Type>
-        <FileName>CTF_RemoveSpaceVictory.xml</FileName>
       </Action>
     </ModActions>
     <ReloadStrategicViewSystem>true</ReloadStrategicViewSystem>
@@ -88,10 +85,6 @@ Bring any one enemy flag unit home to win.
       <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
     <Content Include="CTF_Victories.xml">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>False</ImportIntoVFS>
-    </Content>
-    <Content Include="CTF_RemoveSpaceVictory.xml">
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
     </Content>

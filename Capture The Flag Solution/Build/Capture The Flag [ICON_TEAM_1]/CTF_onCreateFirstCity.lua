@@ -2,14 +2,7 @@
 -- Author: yepzer
 -- DateCreated: 9/8/2026 4:46:21 PM
 --------------------------------------------------------------
-
 print ("Loaded OK")
-
---------------------------------------------------------------
-function bool2string(bBool)
-	if (bBool) then return "true" end
-	return "false" 
-end
 
 --------------------------------------------------------------
 function onCreateFirstCity_notifyPlayer(pPlayer, sText, iX, iY)
