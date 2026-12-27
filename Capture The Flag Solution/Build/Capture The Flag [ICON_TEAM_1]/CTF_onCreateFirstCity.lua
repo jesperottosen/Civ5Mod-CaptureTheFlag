@@ -1,4 +1,4 @@
--- CTF_CreateFlagUnits
+-- CTF_onCreateFirstCity
 -- Author: yepzer
 -- DateCreated: 9/8/2026 4:46:21 PM
 --------------------------------------------------------------
@@ -12,7 +12,7 @@ function bool2string(bBool)
 end
 
 --------------------------------------------------------------
-function notifyPlayer(pPlayer, sText, iX, iY)
+function onCreateFirstCity_notifyPlayer(pPlayer, sText, iX, iY)
 	local iNotifyType = NotificationTypes.NOTIFICATION_VICTORY
 	pPlayer:AddNotification(iNotifyType, sText, sText, iX, iY)
 end
@@ -37,10 +37,9 @@ function onCreateFirstCity(iPlayer, iX, iY)
 		if (bCanTrain) then	
 			-- if max not reached		
 			pPlayer:InitUnit(GameInfo.Units["UNIT_OWNFLAG"].ID, iX, iY)
-			pPlayer:InitUnit(GameInfo.Units["UNIT_ANYFLAG"].ID, iX, iY)
-
+			
 			-- Notify --
-			notifyPlayer(pPlayer, "This is your own flag - protect it", iX, iY) 
+			onCreateFirstCity_notifyPlayer(pPlayer, "This is your own flag - protect it", iX, iY)
 		end
 	end
 

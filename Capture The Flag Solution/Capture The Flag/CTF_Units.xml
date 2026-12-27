@@ -35,6 +35,8 @@
 			<Moves>4</Moves>
 			<NoMaintenance>true</NoMaintenance>
 			<DontShowYields>true</DontShowYields>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>false</MilitaryProduction>
 			<Capture>UNITCLASS_CAPTURETHEFLAG_ANYFLAG</Capture>
 			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH</CivilianAttackPriority>
 			<Special>SPECIALUNIT_PEOPLE</Special>
@@ -62,6 +64,8 @@
 			<Moves>4</Moves>
 			<NoMaintenance>true</NoMaintenance>
 			<DontShowYields>true</DontShowYields>
+			<MilitarySupport>true</MilitarySupport>
+			<MilitaryProduction>false</MilitaryProduction>
 			<Capture>UNITCLASS_CAPTURETHEFLAG_ANYFLAG</Capture>
 			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH</CivilianAttackPriority>
 			<Special>SPECIALUNIT_PEOPLE</Special>
@@ -87,11 +91,11 @@
 	<Unit_AITypes>
 		<Row>
 			<UnitType>UNIT_OWNFLAG</UnitType>
-			<UnitAIType>UNITAI_SPACESHIP_PART</UnitAIType>
+			<UnitAIType>UNITAI_EXPLORE</UnitAIType>
 		</Row>
 		<Row>
 			<UnitType>UNIT_ANYFLAG</UnitType>
-			<UnitAIType>UNITAI_SPACESHIP_PART</UnitAIType>
+			<UnitAIType>UNITAI_EXPLORE</UnitAIType>
 		</Row>
 	</Unit_AITypes>
 

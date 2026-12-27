@@ -10,9 +10,9 @@
     <Teaser>Capture Enemy flag units to win</Teaser>
     <Description>Each player starts with a flag unit [ICON_TEAM_1], when the first city is created. Protect the unit to hinder others to win.
 Bring any one enemy flag unit home to win.
-TThe Victory condition is considered defeault enabled.</Description>
+[NEWLINE][NEWLINE]The Victory condition is considered default enabled despite what is on [COLOR_NEGATIVE_TEXT]Advanced Setup Screen [ENDCOLOR]. Configure your vicotry options accordingly. (until  I fix it somehow).</Description>
     <Authors>yepzer</Authors>
-    <SpecialThanks>whoward69</SpecialThanks>
+    <SpecialThanks>Barbarian King (aka Stephen)</SpecialThanks>
     <AffectsSavedGames>true</AffectsSavedGames>
     <MinCompatibleSaveVersion>0</MinCompatibleSaveVersion>
     <SupportsSinglePlayer>true</SupportsSinglePlayer>
@@ -46,11 +46,11 @@ TThe Victory condition is considered defeault enabled.</Description>
       <Action>
         <Set>OnModActivated</Set>
         <Type>UpdateDatabase</Type>
-        <FileName>CTF_RemoveSpace.xml</FileName>
+        <FileName>CTF_RemoveSpaceVictory.xml</FileName>
       </Action>
     </ModActions>
     <ReloadStrategicViewSystem>true</ReloadStrategicViewSystem>
-    <Homepage>http://https://github.com/jesperottosen/Civ5Mod-CaptureTheFlag</Homepage>
+    <Homepage>https://github.com/jesperottosen/Civ5Mod-CaptureTheFlag</Homepage>
     <ModContent>
       <Content>
         <Type>InGameUIAddin</Type>
@@ -58,7 +58,14 @@ TThe Victory condition is considered defeault enabled.</Description>
         <Description>onCreateFirstCity</Description>
         <FileName>CTF_onCreateFirstCity.lua</FileName>
       </Content>
+      <Content>
+        <Type>InGameUIAddin</Type>
+        <Name>onUnitMove</Name>
+        <Description>onUnitMove</Description>
+        <FileName>CTF_onUnitMove.lua</FileName>
+      </Content>
     </ModContent>
+    <ModProperties />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Default' ">
     <OutputPath>.</OutputPath>
@@ -84,7 +91,11 @@ TThe Victory condition is considered defeault enabled.</Description>
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
-    <Content Include="CTF_RemoveSpace.xml">
+    <Content Include="CTF_RemoveSpaceVictory.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>False</ImportIntoVFS>
+    </Content>
+    <Content Include="CTF_onUnitMove.lua">
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
