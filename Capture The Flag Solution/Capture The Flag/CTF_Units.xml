@@ -40,7 +40,6 @@
 			<AdvancedStartCost>-1</AdvancedStartCost>
 			<CombatLimit>0</CombatLimit>
 			<UnitArtInfo>ART_DEF_UNIT_GENERAL</UnitArtInfo>
-			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation>
 			<UnitFlagIconOffset>85</UnitFlagIconOffset>
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
 			<PortraitIndex>48</PortraitIndex>
@@ -69,7 +68,6 @@
 			<AdvancedStartCost>-1</AdvancedStartCost>
 			<CombatLimit>0</CombatLimit>
 			<UnitArtInfo>ART_DEF_UNIT_GENERAL</UnitArtInfo>
-			<UnitArtInfoEraVariation>true</UnitArtInfoEraVariation>
 			<UnitFlagIconOffset>84</UnitFlagIconOffset>
 			<IconAtlas>UNIT_ATLAS_2</IconAtlas>
 			<PortraitIndex>48</PortraitIndex>
