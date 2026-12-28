@@ -31,14 +31,25 @@ function onUnitMove(iPlayer,iUnit,iX,iY)
 	if (not pPlot) then return end
 	if (not pPlot:IsCity()) then return end
 
+	local pCity = pPlot:GetPlotCity()
+	if (pCity == nil) then return end
+	if (not pCity:IsCapital()) then return end 
+	local sCityName = pCity:GetName()
+	local iCity = pCity:GetID()
+	print ("city: "..sCityName..":"..iCity)
+
+	local pCapital = pPlayer:GetCapitalCity()
+	if (pCapital == nil) then return end
+	local sCapitalName = pCapital:GetName()
+	local iCapital = pCapital:GetID()
+	print ("capital "..sCapitalName..":"..iCapital)
+
+	if(not (iCapital == iCity)) then return end
+
 	-- ACT & Notify
-	local capital = pPlayer:GetCapitalCity()
-	if (capital == nil) then return end
-	if (capital:GetX() == iX and capital:GetY() == iY) then
-		onUnitMove_notifyPlayer(pPlayer, "An enemy flag has reached your capital", iX, iY)
-		Game.SetVictoryValid(GameInfo.Victories["VICTORY_CAPTURE_THE_FLAG"].ID, true)
-		Game.SetWinner(Game.GetActiveTeam(), GameInfo.Victories["VICTORY_CAPTURE_THE_FLAG"].ID)
-	end
+	onUnitMove_notifyPlayer(pPlayer, "An enemy flag has reached "..sCityName, iX, iY)
+	Game.SetWinner(pPlayer:GetTeam(), GameInfo.Victories["VICTORY_CAPTURE_THE_FLAG"].ID)
+
 end
 --------------------------------------------------------------
 GameEvents.UnitSetXY.Add( onUnitMove )

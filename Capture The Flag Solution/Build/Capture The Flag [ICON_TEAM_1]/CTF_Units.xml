@@ -14,6 +14,7 @@
 			<Type>UNITCLASS_CAPTURETHEFLAG_ANYFLAG</Type>
 			<Description>This is an Enemy flag - bring it to your capital (CLASS)</Description>
 			<DefaultUnit>UNIT_ANYFLAG</DefaultUnit>
+			<MaxPlayerInstances>0</MaxPlayerInstances>
 		</Row>		
 	</UnitClasses>
 
