@@ -27,10 +27,10 @@
   <References />
   <Blocks />
   <Files>
-    <File md5="876E88F756DB920DB2C6AEC8A35E986E" import="0">CTF_onCreateFirstCity.lua</File>
-    <File md5="4ADBFF4E319A72FBC3FF93E45B249BF2" import="0">CTF_Units.xml</File>
+    <File md5="1E9DE7854FF80B677B820712C0748BAF" import="0">CTF_onCreateFirstCity.lua</File>
+    <File md5="FE18201A6D98664DA8B685619A5D288B" import="0">CTF_Units.xml</File>
     <File md5="5061ADF59741929B888D04529115B127" import="0">CTF_Victories.xml</File>
-    <File md5="4416EF702D5317FE7C5CA802EA9DEFB3" import="0">CTF_onUnitMove.lua</File>
+    <File md5="6DADF87958E3BB418E86F9838A562A44" import="0">CTF_onUnitMove.lua</File>
   </Files>
   <Actions>
     <OnModActivated>

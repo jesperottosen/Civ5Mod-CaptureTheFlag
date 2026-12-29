@@ -29,9 +29,12 @@ function onCreateFirstCity(iPlayer, iX, iY)
 
 		if (bCanTrain) then	
 			-- if max not reached		
-			pPlayer:InitUnit(GameInfo.Units["UNIT_OWNFLAG"].ID, iX, iY)
+			local pFlagUnit = pPlayer:InitUnit(GameInfo.Units["UNIT_OWNFLAG"].ID, iX, iY)
+			local sFlagUnitName = pFlagUnit:GetName()
+			local sPlayerName = pPlayer:GetName()
 			
 			-- Notify --
+			print(""..sFlagUnitName.." created for "..sPlayerName)
 			onCreateFirstCity_notifyPlayer(pPlayer, "This is your own flag - protect it", iX, iY)
 		end
 	end
@@ -39,5 +42,4 @@ function onCreateFirstCity(iPlayer, iX, iY)
 end 
 
 --------------------------------------------------------------
-
 GameEvents.PlayerCityFounded.Add( onCreateFirstCity )

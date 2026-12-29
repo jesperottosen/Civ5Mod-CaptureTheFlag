@@ -34,7 +34,7 @@
 			<HurryCostModifier>-1</HurryCostModifier>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_GENERAL</DefaultUnitAI>
-			<Description>Your Flag!</Description>
+			<Description>Flag</Description>
 			<Civilopedia>This is your own flag</Civilopedia>
 			<Strategy>Keep your flag safe</Strategy>
 			<Help>Protect it</Help>
