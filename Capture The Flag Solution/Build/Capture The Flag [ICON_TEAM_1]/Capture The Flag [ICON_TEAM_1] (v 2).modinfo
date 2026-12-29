@@ -1,13 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Mod id="e1d06873-8852-4801-b009-bdd06a361519" version="1">
+<Mod id="e1d06873-8852-4801-b009-bdd06a361519" version="2">
   <Properties>
     <Name>Capture The Flag [ICON_TEAM_1]</Name>
     <Teaser>Capture Enemy flag units to win</Teaser>
     <Description>Each player starts with a flag unit [ICON_TEAM_1], when the first city is created. Protect your flag unit to hinder others to win. 
 [COLOR_POSITIVE_TEXT]Bring any enemy flag unit to your capitol to win[ENDCOLOR].
 
-[NEWLINE][NEWLINE]The Victory condition is considered default enabled despite what is on [COLOR_NEGATIVE_TEXT]Advanced Setup Screen[ENDCOLOR]. Configure your victory options accordingly. This victory type is [COLOR_NEGATIVE_TEXT]not shown[ENDCOLOR] on the Victory Progress screen.</Description>
+[NEWLINE]This victory type is [COLOR_NEGATIVE_TEXT]not shown[ENDCOLOR] on the Victory Progress screen.</Description>
     <Authors>yepzer</Authors>
+    <SpecialThanks>zai4z, whoward69</SpecialThanks>
     <HideSetupGame>0</HideSetupGame>
     <Homepage>https://github.com/jesperottosen/Civ5Mod-CaptureTheFlag</Homepage>
     <AffectsSavedGames>1</AffectsSavedGames>
@@ -23,14 +24,16 @@
   </Properties>
   <Dependencies>
     <Dlc id="6DA07636-4123-4018-B643-6575B4EC336B" minversion="0" maxversion="999" />
+    <Mod id="d1b6328c-ff44-4b0d-aad7-c657f83610cd" minversion="100" maxversion="999" title="Various Mod Components [ICON_FLOWER]" />
   </Dependencies>
   <References />
   <Blocks />
   <Files>
     <File md5="1E9DE7854FF80B677B820712C0748BAF" import="0">CTF_onCreateFirstCity.lua</File>
     <File md5="FE18201A6D98664DA8B685619A5D288B" import="0">CTF_Units.xml</File>
-    <File md5="5061ADF59741929B888D04529115B127" import="0">CTF_Victories.xml</File>
+    <File md5="997EBCF84D3DDD12C99F27814924CB80" import="0">CTF_Victories.xml</File>
     <File md5="6DADF87958E3BB418E86F9838A562A44" import="0">CTF_onUnitMove.lua</File>
+    <File md5="A6DC73AA4231E0EF93B4BC24830CCA1A" import="0">CTF_onUnitCapture.lua</File>
   </Files>
   <Actions>
     <OnModActivated>
@@ -46,6 +49,10 @@
     <EntryPoint type="InGameUIAddin" file="CTF_onUnitMove.lua">
       <Name>onUnitMove</Name>
       <Description>onUnitMove</Description>
+    </EntryPoint>
+    <EntryPoint type="InGameUIAddin" file="CTF_onUnitCapture.lua">
+      <Name>onUnitCapture</Name>
+      <Description>onUnitCapture</Description>
     </EntryPoint>
   </EntryPoints>
 </Mod>

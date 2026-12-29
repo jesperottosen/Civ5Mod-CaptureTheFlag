@@ -10,6 +10,7 @@
 			<Civilopedia>To win - capture any enemy flag and bring it to your Capital</Civilopedia>
 			<WinsGame>true</WinsGame>
 			<Permanent>true</Permanent>
+			<TargetScore>true</TargetScore>
 			<Audio>AS2D_VICTORY_SPEECH_SCIENCE_VICTORY</Audio>
 		</Row>
 	</Victories>	
