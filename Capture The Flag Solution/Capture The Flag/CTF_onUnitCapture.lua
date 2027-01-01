@@ -14,6 +14,19 @@ function onUnitCapture_CheckAndConvert(iPlayer)
 end
 
 --------------------------------------------------------------
+function onUnitCapture_UpdateDB(sKey, iChange)
+	-- INIT
+	local db = Modding.OpenSaveData()
+	local iValue = db.GetValue(sKey)
+	if (iValue == nil) then iValue = 0 end
+
+	-- ACT
+	iValue = iValue + iChange
+	db.SetValue(sKey, iValue)
+	print(""..sKey..": "..iValue)
+end
+
+--------------------------------------------------------------
 function plotOK(z)
 	if (z == nil) then return -1 end
 	return z
@@ -91,7 +104,12 @@ function onUnitCapture(iByPlayer, iByUnit, iCapturedPlayer, iCapturedUnit, bWill
 		if (pByPlayer == nil) then return end
 		-- pByPlayer is a "real" player
 
+		-- ACT
 		onUnitCapture_doNotifyCapture(pByPlayer, pCapturedPlayer, pCapturedUnit)
+
+		-- DB
+		onUnitCapture_UpdateDB("UNIT_OWNFLAG", -1)
+		onUnitCapture_UpdateDB("UNIT_ANYFLAG", 1)
 	end
 
 	-- ACT
@@ -101,7 +119,11 @@ function onUnitCapture(iByPlayer, iByUnit, iCapturedPlayer, iCapturedUnit, bWill
 		if (pByPlayer == nil) then return end
 		-- pByPlayer is a "real" player
 
+		-- ACT
 		onUnitCapture_doNotifyCapture(pByPlayer, pCapturedPlayer, pCapturedUnit)
+
+		-- DB
+		onCreateFirstCity_UpdateDB("UNIT_ANYFLAG", 0)
 	end
 
 	-- DEFAULT

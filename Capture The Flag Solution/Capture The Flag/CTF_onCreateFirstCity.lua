@@ -5,6 +5,19 @@
 print ("Loaded OK")
 
 --------------------------------------------------------------
+function onCreateFirstCity_UpdateDB(sKey, iChange)
+	-- INIT
+	local db = Modding.OpenSaveData()
+	local iValue = db.GetValue(sKey)
+	if (iValue == nil) then iValue = 0 end
+
+	-- ACT
+	iValue = iValue + iChange
+	db.SetValue(sKey, iValue)
+	print(""..sKey..": "..iValue)
+end
+
+--------------------------------------------------------------
 function onCreateFirstCity_CheckAndConvert(iPlayer) 
 	if (iPlayer == nil) then return nil end
 	if (Players[iPlayer] == nil) then return nil end
@@ -15,6 +28,7 @@ end
 
 --------------------------------------------------------------
 function onCreateFirstCity_notifyPlayer(pPlayer, sText, iX, iY)
+	print(sText)
 	local iNotifyType = NotificationTypes.NOTIFICATION_VICTORY
 	pPlayer:AddNotification(iNotifyType, sText, sText, iX, iY)
 end
@@ -37,13 +51,15 @@ function onCreateFirstCity(iPlayer, iX, iY)
 			-- if max not reached		
 			local pFlagUnit = pPlayer:InitUnit(GameInfo.Units["UNIT_OWNFLAG"].ID, iX, iY)
 			local sPlayerAdj = pPlayer:GetCivilizationAdjective()
-			local sOld = pFlagUnit:GetName()
-			local sNewName = ""..sPlayerAdj.." "..sOld
+			local sNewName = ""..sPlayerAdj.." Flag [ICON_TEAM_1]"
 			pFlagUnit:SetName(sNewName)
 			
 			-- Notify --
-			print(""..sNewName.." created")
-			onCreateFirstCity_notifyPlayer(pPlayer, "This is your "..sNewName, iX, iY)
+			local sMessage = "This is your "..sNewName
+			onCreateFirstCity_notifyPlayer(pPlayer, sMessage , iX, iY)
+
+			-- DB
+			onCreateFirstCity_UpdateDB("UNIT_OWNFLAG", 1)
 		end
 	end
 
