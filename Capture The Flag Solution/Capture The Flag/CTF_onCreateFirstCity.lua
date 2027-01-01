@@ -43,7 +43,7 @@ function onCreateFirstCity(iPlayer, iX, iY)
 			
 			-- Notify --
 			print(""..sNewName.." created")
-			onCreateFirstCity_notifyPlayer(pPlayer, "This is your own flag", iX, iY)
+			onCreateFirstCity_notifyPlayer(pPlayer, "This is your "..sNewName, iX, iY)
 		end
 	end
 

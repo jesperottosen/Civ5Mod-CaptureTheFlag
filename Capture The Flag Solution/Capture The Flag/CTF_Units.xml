@@ -34,7 +34,7 @@
 			<HurryCostModifier>-1</HurryCostModifier>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_GENERAL</DefaultUnitAI>
-			<Description>Flag</Description>
+			<Description>Flag [ICON_TEAM_1]</Description>
 			<Civilopedia>This is your own flag</Civilopedia>
 			<Strategy>Keep your flag safe</Strategy>
 			<Help>Protect it</Help>
@@ -62,7 +62,7 @@
 			<HurryCostModifier>-1</HurryCostModifier>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_GENERAL</DefaultUnitAI>
-			<Description>Captured flag</Description>
+			<Description>Captured flag [ICON_TEAM_11]</Description>
 			<Civilopedia>Bring captured flag to your capital to win</Civilopedia>
 			<Strategy>Capture it</Strategy>
 			<Help>Capture this</Help>

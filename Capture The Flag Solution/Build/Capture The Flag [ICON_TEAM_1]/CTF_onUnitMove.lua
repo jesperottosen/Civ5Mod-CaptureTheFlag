@@ -55,8 +55,9 @@ function onUnitMove(iPlayer,iUnit,iX,iY)
 	local sUnitName = pUnit:GetName()
 
 	-- ACT & Notify
-	print(""..sUnitName.." @ "..sCityName)
-	onUnitMove_notifyPlayer(pPlayer, ""..sUnitName.." has reached "..sCityName, iX, iY)
+	local sMessage = ""..sUnitName.." has reached "..sCityName 
+	print(sMessage)
+	onUnitMove_notifyPlayer(pPlayer, sMessage, iX, iY)
 	Game.SetWinner(pPlayer:GetTeam(), GameInfo.Victories["VICTORY_CAPTURE_THE_FLAG"].ID)
 
 end

@@ -34,16 +34,43 @@ function onUnitCapture_prepText(pByPlayer, pCapturedPlayer, pCapturedUnit)
 		local sBy = pByPlayer:GetName()
 		return ""..sBy.." captured "..sUnit.." from "..sCaptured
 end
+
+
+--------------------------------------------------------------
+function onUnitCapture_doNotifyCapture(pByPlayer, pCapturedPlayer, pCapturedUnit)
+		-- INIT
+		local pPlot = pCapturedUnit:GetPlot()
+		local iX = plotOK(pPlot:GetX())
+		local iY = plotOK(pPlot:GetY())
+		local iBy = pByPlayer:GetID()
+		local iCap = pCapturedPlayer:GetID()
+		local sInfo = onUnitCapture_prepText(pByPlayer, pCapturedPlayer, pCapturedUnit)
+
+		-- ACT
+		for iSomePlayer=0, GameDefines.MAX_MAJOR_CIVS-1 do
+			-- iterate players
+			-- INIT
+			if ((iSomePlayer ~= iBy) and (iSomePlayer ~= iCap)) then
+				-- overwrite position if none of the involved players
+				iX = -1
+				iY = -1
+			end
+
+			-- ACT
+			local pSomePlayer = Players[iSomePlayer]
+			if (pSomePlayer:IsAlive()) then
+				onUnitCapture_notifyPlayer(pSomePlayer, sInfo, iX, iY)
+			end 
+
+		end
+end
+
 --------------------------------------------------------------
 function onUnitCapture(iByPlayer, iByUnit, iCapturedPlayer, iCapturedUnit, bWillBeKilled, iReason)
 	-- INIT
 	local pCapturedPlayer = onUnitCapture_CheckAndConvert(iCapturedPlayer)
 	if (pCapturedPlayer == nil) then return end
 	-- pCapturedPlayer is a "real" player
-
-	local pByPlayer = onUnitCapture_CheckAndConvert(iByPlayer)
-	if (pByPlayer == nil) then return end
-	-- pByPlayer is a "real" player
 
 	if (iCapturedUnit == nil) then return end
 	local pCapturedUnit = pCapturedPlayer:GetUnitByID(iCapturedUnit)
@@ -57,28 +84,21 @@ function onUnitCapture(iByPlayer, iByUnit, iCapturedPlayer, iCapturedUnit, bWill
 	-- ACT
 	if (iUnitClass == iOwnFlagClass) then 
 		-- OwnFlag Unit
-			
-		local sInfo = onUnitCapture_prepText(pByPlayer, pCapturedPlayer, pCapturedUnit)
+		local pByPlayer = onUnitCapture_CheckAndConvert(iByPlayer)
+		if (pByPlayer == nil) then return end
+		-- pByPlayer is a "real" player
 
-		local pPlot = pCapturedUnit:GetPlot()
-		local iX = plotOK(pPlot:GetX())
-		local iY = plotOK(pPlot:GetY())
-
-		onUnitCapture_notifyPlayer(pCapturedPlayer, sInfo, iX, iY) 
-		onUnitCapture_notifyPlayer(pByPlayer, sInfo, iX, iY)
+		onUnitCapture_doNotifyCapture(pByPlayer, pCapturedPlayer, pCapturedUnit)
 	end
 
 	-- ACT
 	if (iUnitClass == iAnyFlagClass) then 
 		-- AnyFlag Unit
-		local sInfo = onUnitCapture_prepText(pByPlayer, pCapturedPlayer, pCapturedUnit)
+ 		local pByPlayer = onUnitCapture_CheckAndConvert(iByPlayer)
+		if (pByPlayer == nil) then return end
+		-- pByPlayer is a "real" player
 
-		local pPlot = pCapturedUnit:GetPlot()
-		local iX = plotOK(pPlot:GetX())
-		local iY = plotOK(pPlot:GetY())
-
-		onUnitCapture_notifyPlayer(pCapturedPlayer, sInfo, iX, iY) 
-		onUnitCapture_notifyPlayer(pByPlayer, sInfo, iX, iY)
+		onUnitCapture_doNotifyCapture(pByPlayer, pCapturedPlayer, pCapturedUnit)
 	end
 
 	-- DEFAULT
