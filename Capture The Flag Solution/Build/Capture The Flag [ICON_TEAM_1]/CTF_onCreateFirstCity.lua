@@ -5,6 +5,15 @@
 print ("Loaded OK")
 
 --------------------------------------------------------------
+function onCreateFirstCity_CheckAndConvert(iPlayer) 
+	if (iPlayer == nil) then return nil end
+	if (Players[iPlayer] == nil) then return nil end
+	if (Players[iPlayer]:IsMinorCiv()) then return nil end
+	if (Players[iPlayer]:IsBarbarian()) then return nil end
+	return Players[iPlayer]
+end
+
+--------------------------------------------------------------
 function onCreateFirstCity_notifyPlayer(pPlayer, sText, iX, iY)
 	local iNotifyType = NotificationTypes.NOTIFICATION_VICTORY
 	pPlayer:AddNotification(iNotifyType, sText, sText, iX, iY)
@@ -14,28 +23,27 @@ end
 function onCreateFirstCity(iPlayer, iX, iY) 
 
 	-- INIT
-	if (iPlayer == nil) then return end
-	if (Players[iPlayer] == nil) then return end
-	if (Players[iPlayer]:IsMinorCiv()) then return end
+	local pPlayer = onCreateFirstCity_CheckAndConvert(iPlayer)
+	if (pPlayer == nil) then return end
 	if (iX == nil) then return end
 	if (iY == nil) then return end
 
 	-- ACT
-	if (Players[iPlayer]:GetNumCities() == 1) then
+	if (pPlayer:GetNumCities() == 1) then
 		-- if one city
-
-		pPlayer = Players[iPlayer]
 		local bCanTrain = pPlayer:CanTrain(GameInfo.Units["UNIT_OWNFLAG"].ID, true, true, true, false)
 
 		if (bCanTrain) then	
 			-- if max not reached		
 			local pFlagUnit = pPlayer:InitUnit(GameInfo.Units["UNIT_OWNFLAG"].ID, iX, iY)
-			local sFlagUnitName = pFlagUnit:GetName()
-			local sPlayerName = pPlayer:GetName()
+			local sPlayerAdj = pPlayer:GetCivilizationAdjective()
+			local sOld = pFlagUnit:GetName()
+			local sNewName = ""..sPlayerAdj.." "..sOld
+			pFlagUnit:SetName(sNewName)
 			
 			-- Notify --
-			print(""..sFlagUnitName.." created for "..sPlayerName)
-			onCreateFirstCity_notifyPlayer(pPlayer, "This is your own flag - protect it", iX, iY)
+			print(""..sNewName.." created")
+			onCreateFirstCity_notifyPlayer(pPlayer, "This is your own flag", iX, iY)
 		end
 	end
 
