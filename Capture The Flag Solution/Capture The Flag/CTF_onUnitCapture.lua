@@ -5,7 +5,7 @@
 print ("Loaded OK")
 
 --------------------------------------------------------------
-function CheckAndConvert(iPlayer) 
+function onUnitCapture_CheckAndConvert(iPlayer) 
 	if (iPlayer == nil) then return nil end
 	if (Players[iPlayer] == nil) then return nil end
 	if (Players[iPlayer]:IsMinorCiv()) then return nil end
@@ -25,11 +25,15 @@ function onUnitCapture_notiFy(pPlayer, pUnit, sInfo)
 		local pPlot = pUnit:GetPlot()
 		local iX = plotOK(pPlot:GetX())
 		local iY = plotOK(pPlot:GetY())
-		local sUnitName = pUnit:GetName()
-		local sPlayerName = pPlayer:GetName()
-		
+
 		-- ACT
-		print(""..sPlayerName..": "..sUnitName.. " was captured")
+		onUnitCapture_notifyPlayer(pPlayer, sInfo, iX, iY)
+end
+
+--------------------------------------------------------------
+function onUnitCapture_notifyPlayer(pPlayer, sInfo, iX, iY)
+		-- ACT
+		print(sInfo)
 		local iNotifyType = NotificationTypes.NOTIFICATION_VICTORY
 		pPlayer:AddNotification(iNotifyType, sInfo, sInfo, iX, iY)
 end
@@ -37,7 +41,7 @@ end
 --------------------------------------------------------------
 function onUnitCapture(iByPlayer, iByUnit, iCapturedPlayer, iCapturedUnit, bWillBeKilled, iReason)
 	-- INIT
-	local pCapturedPlayer = CheckAndConvert(iCapturedPlayer)
+	local pCapturedPlayer = onUnitCapture_CheckAndConvert(iCapturedPlayer)
 	if (pCapturedPlayer == nil) then return end
 	-- pCapturedPlayer is a "real" player
 
@@ -58,7 +62,7 @@ function onUnitCapture(iByPlayer, iByUnit, iCapturedPlayer, iCapturedUnit, bWill
 		local sInfo = ""..sCapturedPlayerName.." lost "..sUnitName
 		onUnitCapture_notiFy(pCapturedPlayer, pUnit, sInfo)
 
-		local pByPlayer = CheckAndConvert(iByPlayer)
+		local pByPlayer = onUnitCapture_CheckAndConvert(iByPlayer)
 		if (pByPlayer ~= nil) then 
 			local sByPlayerName = pByPlayer:GetName()
 			local sInfo = ""..sByPlayerName.." captured "..sUnitName
@@ -73,7 +77,7 @@ function onUnitCapture(iByPlayer, iByUnit, iCapturedPlayer, iCapturedUnit, bWill
 		local sInfo = ""..sCapturedPlayerName.." lost "..sUnitName
 		onUnitCapture_notiFy(pCapturedPlayer, pUnit, sInfo)
 
-		local pByPlayer = CheckAndConvert(iByPlayer)
+		local pByPlayer = onUnitCapture_CheckAndConvert(iByPlayer)
 		if (pByPlayer ~= nil) then 
 			local sByPlayerName = pByPlayer:GetName()
 			local sInfo = ""..sByPlayerName.." captured "..sUnitName
