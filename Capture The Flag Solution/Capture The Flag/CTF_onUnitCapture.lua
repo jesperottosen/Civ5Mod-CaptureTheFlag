@@ -21,8 +21,11 @@ end
 
 --------------------------------------------------------------
 function onUnitCapture_notifyPlayer(pPlayer, sInfo, iX, iY)
+		-- INIT
+		local sPlayer = pPlayer:GetName()
+		
 		-- ACT
-		print(sInfo)
+		print("Hey "..sPlayer..": "..sInfo)
 		local iNotifyType = NotificationTypes.NOTIFICATION_VICTORY
 		pPlayer:AddNotification(iNotifyType, sInfo, sInfo, iX, iY)
 end

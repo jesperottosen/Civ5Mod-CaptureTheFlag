@@ -5,7 +5,7 @@
     <ProjectGuid>{f9c10664-fb39-4f5a-a96c-2f1fab45dcbe}</ProjectGuid>
     <Name>Capture The Flag [ICON_TEAM_1]</Name>
     <Guid>e1d06873-8852-4801-b009-bdd06a361519</Guid>
-    <ModVersion>2</ModVersion>
+    <ModVersion>3</ModVersion>
     <Stability>Stable</Stability>
     <Teaser>Capture Enemy flag units to win</Teaser>
     <Description>Each player starts with a flag unit [ICON_TEAM_1], when the first city is created. Protect your flag unit to hinder others to win. 
