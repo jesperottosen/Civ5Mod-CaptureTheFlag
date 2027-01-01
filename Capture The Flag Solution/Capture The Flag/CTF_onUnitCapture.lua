@@ -29,7 +29,7 @@ function onUnitCapture_notiFy(pPlayer, pUnit, sInfo)
 		local sPlayerName = pPlayer:GetName()
 		
 		-- ACT
-		print(""..sPlayerName..": "..sUnitName.. "was captured")
+		print(""..sPlayerName..": "..sUnitName.. " was captured")
 		local iNotifyType = NotificationTypes.NOTIFICATION_VICTORY
 		pPlayer:AddNotification(iNotifyType, sInfo, sInfo, iX, iY)
 end

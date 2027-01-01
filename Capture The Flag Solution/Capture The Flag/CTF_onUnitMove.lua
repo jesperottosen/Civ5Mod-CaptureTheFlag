@@ -11,14 +11,20 @@ function onUnitMove_notifyPlayer(pPlayer, sText, iX, iY)
 end
 
 --------------------------------------------------------------
+function onUnitMove_CheckAndConvert(iPlayer) 
+	if (iPlayer == nil) then return nil end
+	if (Players[iPlayer] == nil) then return nil end
+	if (Players[iPlayer]:IsMinorCiv()) then return nil end
+	if (Players[iPlayer]:IsBarbarian()) then return nil end
+	return Players[iPlayer]
+end
+
+--------------------------------------------------------------
 function onUnitMove(iPlayer,iUnit,iX,iY)
 	-- INIT
-	if (iPlayer == nil) then return end
-	if (Players[iPlayer] == nil) then return end
-	if (Players[iPlayer]:IsMinorCiv()) then return end
-	
-	local pPlayer = Players[iPlayer]
-	if (pPlayer:IsBarbarian()) then return end
+	local pPlayer = onUnitMove_CheckAndConvert(iPlayer)
+	if (pPlayer == nil) then return end
+	-- pPlayer is a "real" player
 	
 	local pUnit = pPlayer:GetUnitByID(iUnit)
 	local pClass = pUnit:GetUnitClassType()
