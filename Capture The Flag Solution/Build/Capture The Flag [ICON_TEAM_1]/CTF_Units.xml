@@ -33,8 +33,8 @@
 			<Special>SPECIALUNIT_PEOPLE</Special>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<Domain>DOMAIN_LAND</Domain>
-			<DefaultUnitAI>UNITAI_GENERAL</DefaultUnitAI>
-			<Description>Flag [ICON_TEAM_1]</Description>
+			<DefaultUnitAI>UNITAI_SPACESHIP_PART</DefaultUnitAI>
+			<Description>Flag</Description>
 			<Civilopedia>This is your own flag</Civilopedia>
 			<Strategy>Keep your flag safe</Strategy>
 			<Help>Protect it</Help>
@@ -61,8 +61,8 @@
 			<Special>SPECIALUNIT_PEOPLE</Special>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<Domain>DOMAIN_LAND</Domain>
-			<DefaultUnitAI>UNITAI_GENERAL</DefaultUnitAI>
-			<Description>Captured flag [ICON_TEAM_11]</Description>
+			<DefaultUnitAI>UNITAI_SPACESHIP_PART</DefaultUnitAI>
+			<Description>Captured flag</Description>
 			<Civilopedia>Bring captured flag to your capital to win</Civilopedia>
 			<Strategy>Capture it</Strategy>
 			<Help>Capture this</Help>

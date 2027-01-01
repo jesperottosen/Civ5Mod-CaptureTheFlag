@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <CustomModOptions>
+	  <!--  Event sent just before a unit is killed (via CvUnit::kill()) (v22)  -->
+	  <!--    GameEvents.UnitPrekill.Add(function(iPlayer, iUnit, iUnitType, iX, iY, bDelay, iByPlayer) end)  -->
+	  <!--  See also: "UI - Antiquity Site Tooltips"  -->
+	  <Update>
+		  <Where Name="EVENTS_UNIT_PREKILL"/>
+		  <Set Value="1"/>
+	  </Update>
+  </CustomModOptions>
+
+</GameData>

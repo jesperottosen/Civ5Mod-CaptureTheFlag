@@ -51,6 +51,11 @@
         <Type>UpdateDatabase</Type>
         <FileName>CTF_Victories.xml</FileName>
       </Action>
+      <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
+        <FileName>CTF_ModOptions.xml</FileName>
+      </Action>
     </ModActions>
     <ReloadStrategicViewSystem>true</ReloadStrategicViewSystem>
     <Homepage>https://github.com/jesperottosen/Civ5Mod-CaptureTheFlag</Homepage>
@@ -72,6 +77,12 @@
         <Name>onUnitCapture</Name>
         <Description>onUnitCapture</Description>
         <FileName>CTF_onUnitCapture.lua</FileName>
+      </Content>
+      <Content>
+        <Type>InGameUIAddin</Type>
+        <Name>CTF_onUnitPreKill</Name>
+        <Description>CTF_onUnitPreKill</Description>
+        <FileName>CTF_onUnitPreKill.lua</FileName>
       </Content>
     </ModContent>
     <ModProperties />
@@ -105,6 +116,14 @@
       <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
     <Content Include="CTF_onUnitCapture.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>False</ImportIntoVFS>
+    </Content>
+    <Content Include="CTF_ModOptions.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>False</ImportIntoVFS>
+    </Content>
+    <Content Include="CTF_onUnitPreKill.lua">
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
